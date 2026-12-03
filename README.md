@@ -27,24 +27,24 @@ $$
 where the sum runs over all $`N = \frac{m!}{(n!)^r q!}`$ ordered $`(r+1)`$-tuples of pairwise disjoint subsets partitioning $`[m]`$ with $`|S_c| = n`$ and $`|R| = q`$ (with $`q!`$ coming from $`(\sum_{i=1}^m t_i)^q`$ on $`R`$). The weight $`\alpha^q`$ also factors straight out of Gurvits's capacity:
 
 $$
-\operatorname{Cap}(A(\alpha)) = \alpha^q \operatorname{Cap}_r(V), \qquad \operatorname{Cap}_r(V) := \inf_{x > 0} \frac{\det\!\left(\sum_{i=1}^m x_i v_i v_i^*\right)^r \left(\sum_{i=1}^m x_i\right)^q}{x_1 \cdots x_m}.
+\mathrm{Cap}(A(\alpha)) = \alpha^q \mathrm{Cap}_r(V), \qquad \mathrm{Cap}_r(V) := \inf_{x > 0} \frac{\det\!\left(\sum_{i=1}^m x_i v_i v_i^*\right)^r \left(\sum_{i=1}^m x_i\right)^q}{x_1 \cdots x_m}.
 $$
 
-Since $`p(x) := \det\!\left(\sum_{i=1}^m x_i A_i(\alpha)\right)`$ has all nonnegative coefficients, $`p(x) \ge D(A(\alpha))\, x_1 \cdots x_m`$ for every $`x > 0`$, so $`D(A(\alpha)) \le \operatorname{Cap}(A(\alpha))`$ holds immediately. Combining that with Gurvits's Van der Waerden inequality gives
+Since $`p(x) := \det\!\left(\sum_{i=1}^m x_i A_i(\alpha)\right)`$ has all nonnegative coefficients, $`p(x) \ge D(A(\alpha))\, x_1 \cdots x_m`$ for every $`x > 0`$, so $`D(A(\alpha)) \le \mathrm{Cap}(A(\alpha))`$ holds immediately. Combining that with Gurvits's Van der Waerden inequality gives
 
 $$
-\frac{m!}{m^m} \operatorname{Cap}_r(V) \le \frac{D(A(\alpha))}{\alpha^q} \le \operatorname{Cap}_r(V).
+\frac{m!}{m^m} \mathrm{Cap}_r(V) \le \frac{D(A(\alpha))}{\alpha^q} \le \mathrm{Cap}_r(V).
 $$
 
-Once $`\operatorname{span}(V) = \mathbb{C}^n`$ is checked, writing $`x_i = e^{y_i}`$ expresses $`\log \operatorname{Cap}_r(V)`$ as the infimum of an unconstrained smooth convex function on $`\mathbb{R}^m`$ whose gradient only needs $`n \times n`$ matrix inversions, so you never actually have to form the $`m \times m`$ lift.
+Once $`\mathrm{span}(V) = \mathbb{C}^n`$ is checked, writing $`x_i = e^{y_i}`$ expresses $`\log \mathrm{Cap}_r(V)`$ as the infimum of an unconstrained smooth convex function on $`\mathbb{R}^m`$ whose gradient only needs $`n \times n`$ matrix inversions, so you never actually have to form the $`m \times m`$ lift.
 
 
 From volume to conditioning:
 
-Suppose $`\operatorname{Cap}_r(V) > 0`$. Averaging the Cauchy-Binet sum over all $`N = \frac{m!}{(n!)^r q!}`$ ordered partitions cancels both $`q!`$ and $`m!`$, so there is at least one partition $`(S_1,\dots,S_r,R)`$ into $`r`$ disjoint bases with
+Suppose $`\mathrm{Cap}_r(V) > 0`$. Averaging the Cauchy-Binet sum over all $`N = \frac{m!}{(n!)^r q!}`$ ordered partitions cancels both $`q!`$ and $`m!`$, so there is at least one partition $`(S_1,\dots,S_r,R)`$ into $`r`$ disjoint bases with
 
 $$
-\Delta := \prod_{c=1}^r |\det(V_{S_c})|^2 \ge \frac{D(A(\alpha))}{\alpha^q q! N} = \frac{(n!)^r}{m!\,\alpha^q} D(A(\alpha)) \ge \frac{(n!)^r}{m^m} \operatorname{Cap}_r(V) > 0.
+\Delta := \prod_{c=1}^r |\det(V_{S_c})|^2 \ge \frac{D(A(\alpha))}{\alpha^q q! N} = \frac{(n!)^r}{m!\,\alpha^q} D(A(\alpha)) \ge \frac{(n!)^r}{m^m} \mathrm{Cap}_r(V) > 0.
 $$
 
 To get from the product $`\Delta`$ down to each individual basis, we just upper-bound the other $`r-1`$ factors via Hadamard's inequality ($`|\det(V_{S_j})| \le \prod_{i \in S_j} \|v_i\|_2 \le M^n`$):
@@ -64,26 +64,26 @@ If we then spread the $`q`$ leftovers evenly across the $`r`$ bases to form a sp
 
 A neat special case (unit-norm tight frames):
 
-When $`V`$ is a unit-norm tight frame ($`\|v_i\|_2 = 1`$, $`\sum_{i=1}^m v_i v_i^* = \frac{m}{n} I_n`$, $`m \ge rn`$), setting $`\alpha = 1/n`$ makes $`\tilde{A}_i := \frac{n}{m} A_i(1/n)`$ immediately doubly stochastic: $`\sum_{i=1}^m \tilde{A}_i = I_m`$ and $`\operatorname{Tr}(\tilde{A}_i) = \frac{n}{m}(r + q/n) = 1`$. The convex log-capacity objective for $`\tilde{A}`$ therefore has gradient $`0`$ at $`y = 0`$, giving $`\operatorname{Cap}(\tilde{A}) = 1`$. By degree-$`m`$ homogeneity of the determinant,
+When $`V`$ is a unit-norm tight frame ($`\|v_i\|_2 = 1`$, $`\sum_{i=1}^m v_i v_i^* = \frac{m}{n} I_n`$, $`m \ge rn`$), setting $`\alpha = 1/n`$ makes $`\tilde{A}_i := \frac{n}{m} A_i(1/n)`$ immediately doubly stochastic: $`\sum_{i=1}^m \tilde{A}_i = I_m`$ and $`\mathrm{Tr}(\tilde{A}_i) = \frac{n}{m}(r + q/n) = 1`$. The convex log-capacity objective for $`\tilde{A}`$ therefore has gradient $`0`$ at $`y = 0`$, giving $`\mathrm{Cap}(\tilde{A}) = 1`$. By degree-$`m`$ homogeneity of the determinant,
 
 $$
-1 = \operatorname{Cap}(\tilde{A}) = \left(\frac{n}{m}\right)^m \left(\frac{1}{n}\right)^q \operatorname{Cap}_r(V) = \frac{n^{rn}}{m^m} \operatorname{Cap}_r(V),
+1 = \mathrm{Cap}(\tilde{A}) = \left(\frac{n}{m}\right)^m \left(\frac{1}{n}\right)^q \mathrm{Cap}_r(V) = \frac{n^{rn}}{m^m} \mathrm{Cap}_r(V),
 $$
 
-so $`\operatorname{Cap}_r(V) = \frac{m^m}{n^{rn}} > 0`$. Plugging this back into $`\Delta \ge \frac{(n!)^r}{m^m} \operatorname{Cap}_r(V)`$ cancels $`m^m`$ completely and leaves $`\Delta^{1/r} \ge n!/n^n`$, independent of $`m`$.
+so $`\mathrm{Cap}_r(V) = \frac{m^m}{n^{rn}} > 0`$. Plugging this back into $`\Delta \ge \frac{(n!)^r}{m^m} \mathrm{Cap}_r(V)`$ cancels $`m^m`$ completely and leaves $`\Delta^{1/r} \ge n!/n^n`$, independent of $`m`$.
 
 
 YES/NO gap & perturbation stability:
 
-On the YES side, if $`V`$ has $`r`$ disjoint bases $`S_1, \dots, S_r`$ with $`\sigma_{\min}(V_{S_c}) \ge \tau > 0`$, their $`r!`$ color permutations $`(S_{\pi(1)}, \dots, S_{\pi(r)}, R)`$ give $`r!`$ distinct terms in the Cauchy-Binet sum, each contributing at least $`\alpha^q q! \tau^{2rn}`$. Using $`\operatorname{Cap}_r(V) \ge D(A(\alpha))/\alpha^q`$, we get
+On the YES side, if $`V`$ has $`r`$ disjoint bases $`S_1, \dots, S_r`$ with $`\sigma_{\min}(V_{S_c}) \ge \tau > 0`$, their $`r!`$ color permutations $`(S_{\pi(1)}, \dots, S_{\pi(r)}, R)`$ give $`r!`$ distinct terms in the Cauchy-Binet sum, each contributing at least $`\alpha^q q! \tau^{2rn}`$. Using $`\mathrm{Cap}_r(V) \ge D(A(\alpha))/\alpha^q`$, we get
 
 $$
-\operatorname{Cap}_r(V) \ge \frac{D(A(\alpha))}{\alpha^q} \ge r!\, q!\, \tau^{2rn}.
+\mathrm{Cap}_r(V) \ge \frac{D(A(\alpha))}{\alpha^q} \ge r!\, q!\, \tau^{2rn}.
 $$
 
 For any perturbation $`\tilde{V} = (v_i + \delta v_i)_{i=1}^m`$ with $`\|\delta v_i\|_2 \le \eta < \tau/\sqrt{n}`$, each error block $`E_c = [\delta v_i]_{i \in S_c}`$ satisfies $`\|E_c\|_2 \le \|E_c\|_F \le \sqrt{n}\eta`$, so Weyl's inequality keeps $`\sigma_{\min}(\tilde{V}_{S_c}) \ge \tau - \sqrt{n}\eta > 0`$.
 
-On the NO side, suppose some subset $`J \subseteq [m]`$ and $`0 \le d < n`$ satisfy $`\sigma_{d+1}(V_J) \le \varepsilon`$ ($`\varepsilon^2 \le m M^2`$) with deficiency $`s := r(n-d) - (m - |J|) \ge 1`$. Evaluate the infimum for $`\operatorname{Cap}_r(V)`$ at $`x_i = 1`$ ($`i \in J`$) and $`x_i = t \in (0,1]`$ ($`i \notin J`$), and let $`H(t) := V_J V_J^* + t V_{J^c} V_{J^c}^*`$. Letting $`W \subset \mathbb{C}^n`$ be the span of the top $`d`$ left singular vectors of $`V_J`$, the $`d \times d`$ compression of $`H(t)`$ onto $`W`$ has $`\lambda_{\max} \le \operatorname{Tr}(H(t)) \le m M^2`$, while the $`(n-d) \times (n-d)`$ compression onto $`W^\perp`$ has $`\lambda_{\max} \le \sigma_{d+1}(V_J)^2 + t \operatorname{Tr}(V_{J^c} V_{J^c}^*) \le \varepsilon^2 + t m M^2`$. By Fischer's inequality,
+On the NO side, suppose some subset $`J \subseteq [m]`$ and $`0 \le d < n`$ satisfy $`\sigma_{d+1}(V_J) \le \varepsilon`$ ($`\varepsilon^2 \le m M^2`$) with deficiency $`s := r(n-d) - (m - |J|) \ge 1`$. Evaluate the infimum for $`\mathrm{Cap}_r(V)`$ at $`x_i = 1`$ ($`i \in J`$) and $`x_i = t \in (0,1]`$ ($`i \notin J`$), and let $`H(t) := V_J V_J^* + t V_{J^c} V_{J^c}^*`$. Letting $`W \subset \mathbb{C}^n`$ be the span of the top $`d`$ left singular vectors of $`V_J`$, the $`d \times d`$ compression of $`H(t)`$ onto $`W`$ has $`\lambda_{\max} \le \mathrm{Tr}(H(t)) \le m M^2`$, while the $`(n-d) \times (n-d)`$ compression onto $`W^\perp`$ has $`\lambda_{\max} \le \sigma_{d+1}(V_J)^2 + t \mathrm{Tr}(V_{J^c} V_{J^c}^*) \le \varepsilon^2 + t m M^2`$. By Fischer's inequality,
 
 $$
 \det H(t) \le (m M^2)^d (\varepsilon^2 + t m M^2)^{n-d}.
@@ -92,15 +92,15 @@ $$
 Since $`(\sum_{i=1}^m x_i)^q \le m^q`$ and $`\prod_{i=1}^m x_i = t^{m - |J|}`$, choosing $`t = \varepsilon^2 / (m M^2) \in (0,1]`$ when $`\varepsilon > 0`$ and simplifying via $`q + rd + m - |J| = m - s`$ and $`rd + m - |J| = rn - s`$ yields
 
 $$
-\frac{D(A(\alpha))}{\alpha^q} \le \operatorname{Cap}_r(V) \le \frac{(m M^2)^{rd} (2\varepsilon^2)^{r(n-d)} m^q}{\bigl(\varepsilon^2 / (m M^2)\bigr)^{m - |J|}} = 2^{r(n-d)} m^{m-s} M^{2(rn-s)} \varepsilon^{2s} = 2^{r(n-d)} m^m M^{2rn} \left(\frac{\varepsilon^2}{m M^2}\right)^s
+\frac{D(A(\alpha))}{\alpha^q} \le \mathrm{Cap}_r(V) \le \frac{(m M^2)^{rd} (2\varepsilon^2)^{r(n-d)} m^q}{\left(\varepsilon^2 / (m M^2)\right)^{m - |J|}} = 2^{r(n-d)} m^{m-s} M^{2(rn-s)} \varepsilon^{2s} = 2^{r(n-d)} m^m M^{2rn} \left(\frac{\varepsilon^2}{m M^2}\right)^s
 $$
 
-(and when $`\varepsilon = 0`$, letting $`t \to 0^+`$ gives $`\operatorname{Cap}_r(V) = 0`$, matching the right-hand side).
+(and when $`\varepsilon = 0`$, letting $`t \to 0^+`$ gives $`\mathrm{Cap}_r(V) = 0`$, matching the right-hand side).
 
 
 A quick caveat on algorithms and scope:
 
-At a high level, whenever $`\varepsilon`$ and $`\tau`$ are far enough apart (exponentially separated) that the NO upper bound drops strictly below the YES lower bound, approximating $`\operatorname{Cap}_r(V)`$ separates the two regimes without an exact rank oracle. Turning that into a formal bit-complexity theorem would still require fixing the input encoding, precision, and a bounded box for $`y \in \mathbb{R}^m`$ (since $`\log \operatorname{Cap}_r(V) \to -\infty`$ when $`\operatorname{Cap}_r(V) = 0`$). On the constructive side, viewing the colored-plus-auxiliary choice as partition-matroid determinant maximization points naturally toward the capacity relaxations of Nikolov-Singh (2016) and randomized rounding via log-concave polynomial sampling (Anari-Liu-Oveis Gharan-Vinzant 2019), though those optimize over per-element distributions rather than $`\operatorname{Cap}_r(V)`$ directly, so an end-to-end rounding guarantee here isn't immediate.
+At a high level, whenever $`\varepsilon`$ and $`\tau`$ are far enough apart (exponentially separated) that the NO upper bound drops strictly below the YES lower bound, approximating $`\mathrm{Cap}_r(V)`$ separates the two regimes without an exact rank oracle. Turning that into a formal bit-complexity theorem would still require fixing the input encoding, precision, and a bounded box for $`y \in \mathbb{R}^m`$ (since $`\log \mathrm{Cap}_r(V) \to -\infty`$ when $`\mathrm{Cap}_r(V) = 0`$). On the constructive side, viewing the colored-plus-auxiliary choice as partition-matroid determinant maximization points naturally toward the capacity relaxations of Nikolov-Singh (2016) and randomized rounding via log-concave polynomial sampling (Anari-Liu-Oveis Gharan-Vinzant 2019), though those optimize over per-element distributions rather than $`\mathrm{Cap}_r(V)`$ directly, so an end-to-end rounding guarantee here isn't immediate.
 
 Unsurprisingly for determinant-based estimates, the conditioning floor degrades exponentially in $`rn`$; getting dimension-independent spectral bounds stays outside mixed-discriminant methods and back in the Beyond Kadison-Singer / interlacing-polynomials regime.
 
